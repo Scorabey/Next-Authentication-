@@ -42,6 +42,7 @@ export function MailProvider({ children }: { children: ReactNode }) {
     const verificationMutation = useMutation<unknown, AxiosError, void>({
         mutationKey: ['mail', 'verification'],
         mutationFn: () => mailApi.verification(),
+        retry: false,
         onSuccess: () => {
             toast.add({
                 description: "Check your mail",
@@ -55,13 +56,19 @@ export function MailProvider({ children }: { children: ReactNode }) {
                         description: "Too many request...",
                         type: "error"
                     })
-                    break
+                    break;
+                case 400:
+                    toast.add({
+                        description: "Invalid or expired link...",
+                        type: "error"
+                    })
+                    break;
                 default:
                     toast.add({
                         description: "Something went wrong...",
                         type: "error"
                     })
-                    break
+                    break;
                 }
             }
         }
