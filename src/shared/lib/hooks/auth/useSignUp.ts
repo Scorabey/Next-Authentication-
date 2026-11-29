@@ -75,6 +75,12 @@ export const useSignUp = () => {
               message: "Email already exist",
             });
             break;
+          case 422:
+            form.setError("email", {
+              type: "server",
+              message: "Registration failed. Some of the data is incorrect or doesn't meet our requirements.",
+            });
+            break;
           default:
             form.setError("form", {
               type: "server",

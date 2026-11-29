@@ -67,6 +67,20 @@ export const useSignIn = () => {
             message: "Invalid email or password",
           });
           break;
+        case 403:
+          toast.add({
+            description: "Account blocked",
+            type: "error",
+            timeout: TOAST_TIMEOUT,
+          });
+          break;
+        case 423:
+          toast.add({
+            description: "The account is temporarily unavailable, please try again later.",
+            type: "error",
+            timeout: TOAST_TIMEOUT,
+          });
+          break;
         default:
           form.setError("form", {
             type: "server",
