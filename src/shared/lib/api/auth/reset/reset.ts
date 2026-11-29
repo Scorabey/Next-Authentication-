@@ -1,6 +1,5 @@
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios"
-import { BASE_URL } from "@/shared"
-import { IResetApi, ResetDto } from "../../schemas/reset"
+import { BASE_URL, IResetApi, ResetDto } from "@/shared"
 
 export class ResetApi
     implements IResetApi

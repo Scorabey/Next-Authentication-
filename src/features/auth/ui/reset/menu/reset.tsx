@@ -1,9 +1,8 @@
 'use client'
 
-import { Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, CustomTooltip, Spinner } from "@/shared"
+import { Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, CustomTooltip, Spinner, ResetDto, useReset } from "@/shared"
 import Link from "next/link"
 import { ResetField } from "../field"
-import { ResetDto, useReset } from "@/features/auth/lib"
 import { SubmitHandler } from "react-hook-form"
 
 export const ResetMenu = ({ token }: { token: string }) => {
@@ -30,11 +29,14 @@ export const ResetMenu = ({ token }: { token: string }) => {
                 </CardDescription>
                 <CardAction>
                     <CustomTooltip content={<p>Go to sign-in</p>}>
-                        <Link
-                            href={'/auth/sign-in'}
+                        <Button 
+                            variant={"ghost"}
+                            nativeButton={false}
+                            render={<Link href={'/auth/sign-in'}/>}
+                            onClick={() => form.reset()}
                         >
-                            <Button variant={"ghost"}>Sign-In</Button>
-                        </Link>
+                            Sign-In
+                        </Button>
                     </CustomTooltip>
                 </CardAction>
             </CardHeader>
