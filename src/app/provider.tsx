@@ -1,6 +1,5 @@
 'use client'
 
-import { AuthProvider } from '@/features/auth';
 import { TooltipProvider } from '@/shared';
 import { isServer, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -36,9 +35,7 @@ export default function Providers({ children }: { children: ReactNode }) {
         <QueryClientProvider client={queryClient}>
             <ThemeProvider attribute={'class'} defaultTheme='light' enableSystem>
                 <TooltipProvider>
-                    <AuthProvider>
-                        {children}
-                    </AuthProvider>
+                    {children}
                 </TooltipProvider>
             </ThemeProvider>
             <ReactQueryDevtools initialIsOpen={false}/>

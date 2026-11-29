@@ -1,6 +1,5 @@
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios"
-import { BASE_URL } from "@/shared"
-import { IMailApi, MailDto } from "../../schemas/mail"
+import { BASE_URL, IMailApi, MailDto } from "@/shared"
 
 export class MailApi
     implements IMailApi
