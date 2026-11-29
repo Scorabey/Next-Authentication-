@@ -1,6 +1,5 @@
 import axios, { AxiosInstance, AxiosRequestConfig } from "axios"
-import { ForgotDto, IForgotApi } from "../../schemas"
-import { BASE_URL } from "@/shared"
+import { ForgotDto, IForgotApi, BASE_URL } from "@/shared"
 
 export class ForgotApi
     implements IForgotApi

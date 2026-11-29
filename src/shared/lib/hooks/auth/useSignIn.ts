@@ -2,6 +2,7 @@
 
 import {
   INPUT_MODE,
+  NetworkError,
   SignInApi,
   SignInDto,
   signInSchema,
@@ -51,15 +52,7 @@ export const useSignIn = () => {
       router.refresh();
     },
     onError: (error) => {
-      if (!error.response) {
-        toast.add({
-          title: "Network error",
-          description:
-            "There is no connection to the server, check the connection and try again.",
-          type: "error",
-          timeout: TOAST_TIMEOUT,
-        });
-      }
+      NetworkError(error)
       switch (error.response?.status) {
         case 429:
           toast.add({
