@@ -40,14 +40,14 @@ export const SignUpMenu = () => {
           </CardDescription>
           <CardAction>
             <CustomTooltip content={<p>Go to sign-in</p>}>
-              <Link href={"/auth/sign-in"}>
-                <Button
-                  variant={"ghost"}
-                  onClick={() => closeDialog()}
-                >
-                  Sign-In
-                </Button>
-              </Link>
+              <Button
+                variant={"ghost"}
+                nativeButton={false}
+                render={<Link href={"/auth/sign-in"}/>}
+                onClick={() => closeDialog()}
+              >
+                Sign-In
+              </Button>
             </CustomTooltip>
           </CardAction>
         </CardHeader>

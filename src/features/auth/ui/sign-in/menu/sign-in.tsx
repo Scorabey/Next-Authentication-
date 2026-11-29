@@ -11,11 +11,12 @@ import {
   CardContent,
   CardFooter,
   CustomTooltip,
+  useSignIn,
+  SignInDto
 } from "@/shared";
 import Link from "next/link";
 import { SignInField } from "../field";
 import { SubmitHandler } from "react-hook-form";
-import { useSignIn, SignInDto } from "@/shared";
 
 export const SignInMenu = () => {
   const { mutation, form, closeDialog } = useSignIn();
@@ -39,14 +40,14 @@ export const SignInMenu = () => {
           </CardDescription>
           <CardAction>
             <CustomTooltip content={<p>Go to sign-up</p>}>
-              <Link href={"/auth/sign-up"}>
-                <Button
-                  variant={"ghost"}
-                  onClick={() => closeDialog()}
-                >
-                  Sign-Up
-                </Button>
-              </Link>
+              <Button
+                variant={"ghost"}
+                nativeButton={false}
+                render={<Link href={"/auth/sign-up"}/>}
+                onClick={() => closeDialog()}
+              >
+                Sign-Up
+              </Button>
             </CustomTooltip>
           </CardAction>
         </CardHeader>

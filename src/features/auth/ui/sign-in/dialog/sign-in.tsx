@@ -17,6 +17,8 @@ import { useSignIn, SignInDto } from "@/shared";
 import { Separator } from "@/shared";
 import { SignInField } from "../field";
 import { SubmitHandler } from "react-hook-form";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 export const SignIn = ({
   className = "",
@@ -24,10 +26,17 @@ export const SignIn = ({
   variant = "default",
   ...props
 }: buttonProps) => {
+  const pathName = usePathname()
+  const [prevPath, setPrevPath] = useState(pathName)
   const { mutation, form, hooks, closeDialog } = useSignIn();
   const { signInOpenDialog, setSignInOpenDialog } = hooks;
   const { isPending, mutate } = mutation;
   const { handleSubmit } = form;
+
+  if(pathName !== prevPath) {
+    setPrevPath(pathName);
+    setSignInOpenDialog(false)
+  }
 
   const onSubmit: SubmitHandler<SignInDto> = (data) => {
     mutate({

@@ -19,6 +19,8 @@ import {
 import { type SubmitHandler } from "react-hook-form";
 import { buttonProps } from "@/features/auth";
 import { SignUpField } from "../field";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 export const SignUp = ({
   className = "",
@@ -26,11 +28,17 @@ export const SignUp = ({
   variant = "default",
   ...props
 }: buttonProps) => {
+  const pathName = usePathname()
+  const [prevPath, setPrevPath] = useState(pathName)
   const { mutation, form, hooks, closeDialog } = useSignUp();
-
   const { handleSubmit } = form;
   const { mutate, isPending } = mutation;
   const { setSignUpOpenDialog, signUpOpenDialog } = hooks;
+
+  if(pathName !== prevPath) {
+    setPrevPath(pathName);
+    setSignUpOpenDialog(false)
+  }
 
   const onSubmit: SubmitHandler<SignUpDto> = (data) => {
     mutate({
