@@ -40,8 +40,8 @@ export const useSignUp = () => {
   const mutation = useMutation<unknown, AxiosError, Omit<SignUpDto, "confirm">>(
     {
       mutationFn: (dto: Omit<SignUpDto, "confirm">) => signUpApi.signUp(dto),
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["me"] });
+      onSuccess: async () => {
+        await queryClient.invalidateQueries({ queryKey: ["me"] });
         toast.add({
           title: "Sign-Up",
           description: "Registration was successful.",
