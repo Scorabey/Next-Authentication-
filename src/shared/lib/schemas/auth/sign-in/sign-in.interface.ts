@@ -1,5 +1,5 @@
-import { IUser } from "@/entities/user";
-import { SignInDto } from "./sign-in.schema";
+import { IUser, SignInDto } from "@/shared"
+
 
 export interface ISignInApi {
     signIn({ email, password }: SignInDto): Promise<IUser>

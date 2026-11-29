@@ -1,8 +1,6 @@
-import axios from "axios"
-import { AxiosInstance, AxiosRequestConfig } from "axios"
-import { ISignInApi, SignInDto, SignUpDto } from "@/features/auth"
-import { IUser } from "@/entities/user"
-import { BASE_URL } from "@/shared"
+import { BASE_URL, ISignInApi, IUser, SignInDto } from "@/shared"
+import axios, { AxiosInstance, AxiosRequestConfig } from "axios"
+
 
 export class SignInApi
     implements ISignInApi

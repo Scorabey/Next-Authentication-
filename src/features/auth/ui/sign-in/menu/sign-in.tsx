@@ -1,16 +1,15 @@
 'use client'
 
-import { SignInDto, useSignIn } from "@/features/auth/lib"
-import { FieldLegend, FieldSet, FieldDescription, FieldSeparator, FieldGroup, Button, Spinner, FieldTitle, Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter, CustomTooltip } from "@/shared"
+import { Button, Spinner, Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter, CustomTooltip } from "@/shared"
 import Link from "next/link"
 import { SignInField } from "../field"
 import { SubmitHandler } from "react-hook-form"
+import { useSignIn, SignInDto } from "@/shared"
 
 export const SignInMenu = () => {
-    const { mutation, form, hooks } = useSignIn()
+    const { mutation, form, closeDialog } = useSignIn()
     const { isPending, mutate } = mutation;
     const { handleSubmit } = form;
-    const { setSignInOpenDialog } = hooks
 
     const onSubmit: SubmitHandler<SignInDto> = (data) => {
     mutate({
@@ -38,7 +37,7 @@ export const SignInMenu = () => {
                 </CardAction>
             </CardHeader>
             <CardContent>
-                <SignInField form={form} setSignInOpenDialog={setSignInOpenDialog}/>
+                <SignInField form={form} onCloseDialog={closeDialog}/>
             </CardContent>
             <CardFooter className="flex-col gap-2"  >
                 <CustomTooltip content={<p>Sign-in application</p>}>

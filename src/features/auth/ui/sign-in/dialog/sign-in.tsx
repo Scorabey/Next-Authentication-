@@ -1,7 +1,8 @@
 'use client'
 
 import { Button, CustomTooltip, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Spinner } from "@/shared";
-import { buttonProps, SignInDto, useSignIn } from "@/features/auth";
+import { buttonProps } from "@/features/auth";
+import { useSignIn, SignInDto } from "@/shared";
 import { Separator } from "@/shared";
 import { SignInField } from "../field";
 import { SubmitHandler } from "react-hook-form";
@@ -12,7 +13,7 @@ export const SignIn = ({
   variant = "default",
   ...props
 }: buttonProps) => {
-  const { form, hooks, mutation } = useSignIn()
+  const { mutation, form, hooks, closeDialog } = useSignIn()
   const { signInOpenDialog, setSignInOpenDialog } = hooks
   const { isPending, mutate } = mutation
   const { handleSubmit } = form
@@ -25,7 +26,10 @@ export const SignIn = ({
   }
   
   return (
-    <Dialog open={signInOpenDialog} onOpenChange={setSignInOpenDialog}>
+    <Dialog open={signInOpenDialog} onOpenChange={(open) => {
+      if(open) setSignInOpenDialog(true)
+        else closeDialog()
+    }}>
         <DialogTrigger
           render={
             <Button
@@ -51,7 +55,7 @@ export const SignIn = ({
               </DialogDescription>
             </DialogHeader>
             <Separator/>
-            <SignInField form={form} setSignInOpenDialog={setSignInOpenDialog}/>
+            <SignInField form={form} onCloseDialog={closeDialog}/>
             <Separator/>
             <DialogFooter>
               <CustomTooltip content={<p>Close dialog window</p>}>

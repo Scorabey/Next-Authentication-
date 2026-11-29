@@ -3,15 +3,15 @@
 import { SignInDto } from "@/features/auth"
 import { Button, CustomTooltip, Eye, EyeButton, EyeSlash, Field, FieldGroup, Input, Label, OIDCGroup } from "@/shared"
 import Link from "next/link"
-import { Dispatch, SetStateAction, useState } from "react"
+import { useState } from "react"
 import { Controller, UseFormReturn } from "react-hook-form"
 
 interface ISignInField {
     form: UseFormReturn<SignInDto>
-    setSignInOpenDialog: Dispatch<SetStateAction<boolean>>
+    onCloseDialog: () => void
 }
 
-export const SignInField = ({ form, setSignInOpenDialog }: ISignInField) => {
+export const SignInField = ({ form, onCloseDialog }: ISignInField) => {
     const [eye, setEye] = useState({
         passwordEye: false,
         confirmEye: false,
@@ -83,7 +83,7 @@ export const SignInField = ({ form, setSignInOpenDialog }: ISignInField) => {
                 <Button 
                     variant={"link"} 
                     className={"cursor-pointer"} 
-                    onClick={() => setSignInOpenDialog(false)}
+                    onClick={() => onCloseDialog()}
                 >
                     Forgout password?
                 </Button>
