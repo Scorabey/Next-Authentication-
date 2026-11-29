@@ -1,9 +1,8 @@
 'use client'
 
-import { Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, CustomTooltip, Spinner } from "@/shared"
+import { Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, CustomTooltip, Spinner, ForgotDto, useForgot } from "@/shared"
 import { ForgotField } from "../field"
 import Link from "next/link"
-import { ForgotDto, useForgot } from "@/features/auth/lib"
 import { SubmitHandler } from "react-hook-form"
 
 export const ForgotMenu = () => {
