@@ -4,6 +4,7 @@ import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { ReactNode } from "react";
 import { getQueryClient, getUser, userQueryKey } from "../lib";
 import { cookies } from "next/headers";
+import { ClearSession } from "./ClearSession";
 
 export async function UserHydration({ children }: { children: ReactNode }) {
     const queryClient = getQueryClient()
@@ -16,6 +17,7 @@ export async function UserHydration({ children }: { children: ReactNode }) {
     
     return (
         <HydrationBoundary state={dehydrate(queryClient)}>
+            {!queryClient.getQueryData(userQueryKey) && <ClearSession/>}
             {children}
         </HydrationBoundary>
     )
