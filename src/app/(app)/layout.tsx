@@ -1,14 +1,19 @@
+import { UserHydration } from "@/shared";
 import { BurgerMenu, Header } from "@/widgets";
-import { ReactNode } from "react";
+import { ReactNode, Suspense } from "react";
 
-export default function HomeLayout({ children }: { children: ReactNode }) {
+export default async function HomeLayout({ children }: { children: ReactNode }) {
     return (
         <>
-        <Header/>
-        <BurgerMenu/>
-        <main className="pt-20">
-            {children}
-        </main>
+            <Suspense fallback={<h1>Loading...</h1>}>
+                <UserHydration>
+                    <Header/>
+                    <BurgerMenu/>
+                </UserHydration>
+            </Suspense>
+            <main className="pt-20">
+                {children}
+            </main>
         </>
     )
 }

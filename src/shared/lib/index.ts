@@ -1,4 +1,5 @@
 export * from './utils';
+export * from './get-query-client';
 export * from './api';
 export * from './schemas';
 export * from './hooks';
