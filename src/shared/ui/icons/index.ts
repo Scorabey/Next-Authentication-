@@ -8,3 +8,4 @@ export * from "./logo";
 export * from "./check-badge";
 export * from "./x-badge";
 export * from "./search";
+export * from "./avatar";

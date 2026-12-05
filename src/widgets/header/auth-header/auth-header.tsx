@@ -1,22 +1,5 @@
 import Link from "next/link"
-import { BurgerButton, cn, CustomTooltip, InputGroup, InputGroupAddon, InputGroupInput, ListIcon, Logo, Search, ThemeToggle } from "@/shared"
-import { cva } from "class-variance-authority"
-import { SignIn } from '@/features/auth'
-import { SignUp } from '@/features/auth'
-
-const buttonRootStyle = "cursor-pointer";
-
-const buttonVariants = cva(
-    buttonRootStyle,
-    {
-        variants: {
-            variant: {
-                default: "",
-                link: "h-full px-4 py-6 font-medium text-md"
-            }
-        }
-    }
-)
+import { BurgerButton, CustomTooltip, InputGroup, InputGroupAddon, InputGroupInput, Item, ListIcon, Logo, Search, ThemeToggle, ProfileItem } from "@/shared"
 
 export const AuthHeader = () => {
     return (
@@ -37,40 +20,22 @@ export const AuthHeader = () => {
                         </Link>
                     </CustomTooltip>
                 </div> {/* Logo */}
-                    <InputGroup className="max-w-96">
-                        <InputGroupInput placeholder="Search..."/>
-                        <InputGroupAddon>
-                            <Search/>
-                        </InputGroupAddon>
-                        <InputGroupAddon align={"inline-end"}>results</InputGroupAddon>
-                    </InputGroup>
+                    <CustomTooltip content={<p>Search other users</p>}>
+                        <InputGroup className="max-w-96">
+                            <InputGroupInput placeholder="Search..."/>
+                            <InputGroupAddon>
+                                <Search/>
+                            </InputGroupAddon>
+                            <InputGroupAddon align={"inline-end"}>results</InputGroupAddon>
+                        </InputGroup>
+                    </CustomTooltip>
                 <div
                     className="hidden md:flex flex-row gap-2"
                 >
-                    <CustomTooltip content={<p>Open sign-in dialog menu</p>} side="top">
-                        <SignIn
-                            variant={"secondary"}
-                            className={cn(buttonVariants({ variant: "default" }))}
-                        >
-                            Sign-In
-                        </SignIn>
+                    <CustomTooltip content={<p>Pofile info</p>}>
+                        <ProfileItem />
                     </CustomTooltip>
-                    <CustomTooltip content={<p>Open sign-up dialog menu</p>} side="top">
-                        <SignUp
-                            variant={"default"}
-                            className={cn(buttonVariants({ variant: "default" }))}
-                        >
-                            Sign-Up
-                        </SignUp>
-                    </CustomTooltip>
-                    <CustomTooltip content={<p>Switch theme</p>} side="top">
-                        <ThemeToggle
-                            className={cn(buttonVariants({ variant: "default" }))}
-                            variant={"secondary"}
-                        />
-                    </CustomTooltip>
-                </div> {/* Butttons Group */}
-
+                </div>
                 <BurgerButton
                     variant={"outline"}
                 >
