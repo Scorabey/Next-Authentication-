@@ -8,6 +8,9 @@ import {
   Field,
   FieldGroup,
   Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
   Label,
   OIDCGroup,
   SignUpDto
@@ -66,32 +69,36 @@ export const SignUpField = ({ form }: ISignUpField) => {
               control={form.control}
               rules={{ required: "Password is required" }}
               render={({ field }) => (
-                <Input
-                  id="password"
-                  type={eye.passwordEye ? "text" : "password"}
-                  placeholder="Enter password..."
-                  aria-invalid={errors.password ? "true" : "false"}
-                  {...field}
-                />
+                <InputGroup>
+                  <InputGroupInput
+                    id="password"
+                    type={eye.passwordEye ? "text" : "password"}
+                    placeholder="Enter password..."
+                    aria-invalid={errors.password ? "true" : "false"}
+                    {...field}
+                  />
+                  <InputGroupAddon>
+                    <EyeButton
+                      variant={"ghost"}
+                      toolTipContent={<p>See password</p>}
+                      onClick={() =>
+                        setEye((prev) => ({
+                          ...prev,
+                          passwordEye: !prev.passwordEye,
+                        }))
+                      }
+                    >
+                      {eye.passwordEye ? (
+                        <Eye className="stroke-foreground size-4" />
+                      ) : (
+                        <EyeSlash className="stroke-foreground size-4" />
+                      )}
+                    </EyeButton>
+                  </InputGroupAddon>
+                </InputGroup>
               )}
             />
           </CustomTooltip>
-          <EyeButton
-            variant={"ghost"}
-            toolTipContent={<p>See password</p>}
-            onClick={() =>
-              setEye((prev) => ({
-                ...prev,
-                passwordEye: !prev.passwordEye,
-              }))
-            }
-          >
-            {eye.passwordEye ? (
-              <Eye className="stroke-foreground size-4" />
-            ) : (
-              <EyeSlash className="stroke-foreground size-4" />
-            )}
-          </EyeButton>
         </div>
         {errors.password && (
           <p className="text-base text-red-400">{errors.password.message}</p>
@@ -108,32 +115,36 @@ export const SignUpField = ({ form }: ISignUpField) => {
               control={form.control}
               rules={{ required: "Confirm is required" }}
               render={({ field }) => (
-                <Input
-                  id="password"
-                  type={eye.confirmEye ? "text" : "password"}
-                  placeholder="Enter confirm..."
-                  aria-invalid={errors.confirm ? "true" : "false"}
-                  {...field}
-                />
+                <InputGroup>
+                  <InputGroupInput
+                    id="password"
+                    type={eye.confirmEye ? "text" : "password"}
+                    placeholder="Enter confirm..."
+                    aria-invalid={errors.confirm ? "true" : "false"}
+                    {...field}
+                  />
+                  <InputGroupAddon>
+                    <EyeButton
+                      variant={"ghost"}
+                      toolTipContent={<p>See confirm</p>}
+                      onClick={() =>
+                        setEye((prev) => ({
+                          ...prev,
+                          confirmEye: !prev.confirmEye,
+                        }))
+                      }
+                    >
+                      {eye.confirmEye ? (
+                        <Eye className="stroke-foreground size-4" />
+                      ) : (
+                        <EyeSlash className="stroke-foreground size-4" />
+                      )}
+                    </EyeButton>
+                  </InputGroupAddon>
+                </InputGroup>
               )}
             />
           </CustomTooltip>
-          <EyeButton
-            variant={"ghost"}
-            toolTipContent={<p>See confirm</p>}
-            onClick={() =>
-              setEye((prev) => ({
-                ...prev,
-                confirmEye: !prev.confirmEye,
-              }))
-            }
-          >
-            {eye.confirmEye ? (
-              <Eye className="stroke-foreground size-4" />
-            ) : (
-              <EyeSlash className="stroke-foreground size-4" />
-            )}
-          </EyeButton>
         </div>
         {errors.confirm && (
           <p className="text-base text-red-400">{errors.confirm.message}</p>

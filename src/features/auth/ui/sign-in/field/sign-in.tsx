@@ -12,6 +12,9 @@ import {
   Input,
   Label,
   OIDCGroup,
+  InputGroup,
+  InputGroupInput,
+  InputGroupAddon,
 } from "@/shared";
 import Link from "next/link";
 import { useState } from "react";
@@ -71,31 +74,35 @@ export const SignInField = ({ form, onCloseDialog }: ISignInField) => {
               rules={{ required: "Password is required" }}
               control={form.control}
               render={({ field }) => (
-                <Input
-                  id="password"
-                  type={eye.passwordEye ? "text" : "password"}
-                  placeholder="Enter password..."
-                  {...field}
-                />
+                <InputGroup>
+                  <InputGroupInput
+                    id="password"
+                    type={eye.passwordEye ? "text" : "password"}
+                    placeholder="Enter password..."
+                    {...field}
+                  />
+                  <InputGroupAddon>
+                    <EyeButton
+                      variant={"ghost"}
+                      toolTipContent={<p>See password</p>}
+                      onClick={() =>
+                        setEye((prev) => ({
+                          confirmEye: prev.confirmEye,
+                          passwordEye: !prev.passwordEye,
+                        }))
+                      }
+                    >
+                      {eye.passwordEye ? (
+                        <Eye className="stroke-foreground size-4" />
+                      ) : (
+                        <EyeSlash className="stroke-foreground size-4" />
+                      )}
+                    </EyeButton>
+                  </InputGroupAddon>
+                </InputGroup>
               )}
             />
           </CustomTooltip>
-          <EyeButton
-            variant={"ghost"}
-            toolTipContent={<p>See password</p>}
-            onClick={() =>
-              setEye((prev) => ({
-                confirmEye: prev.confirmEye,
-                passwordEye: !prev.passwordEye,
-              }))
-            }
-          >
-            {eye.passwordEye ? (
-              <Eye className="stroke-foreground size-4" />
-            ) : (
-              <EyeSlash className="stroke-foreground size-4" />
-            )}
-          </EyeButton>
         </div>
         <Link
           href={"/auth/forgot"}

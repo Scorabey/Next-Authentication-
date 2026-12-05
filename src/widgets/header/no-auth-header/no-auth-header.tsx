@@ -19,7 +19,7 @@ const buttonVariants = cva(
     }
 )
 
-export const Header = () => {
+export const NoAuthHeader = () => {
     return (
         <header
             className="fixed top-0 left-0 right-0 border-b border-b-border shadow-md shadow-foreground/20 backdrop-blur-lg bg-background/20"
