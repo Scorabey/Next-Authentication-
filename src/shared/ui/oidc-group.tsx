@@ -2,7 +2,7 @@ import Link from "next/link"
 import { BASE_URL } from "../lib"
 import { Button } from "./button"
 import { Google } from "./icons"
-import CustomTooltip from "./tooltip"
+import { CustomTooltip } from "./tooltip"
 
 const API_LINK_OIDC = `${BASE_URL}/auth/oidc/google/login?redirectTo=http://localhost:3000/ `
 

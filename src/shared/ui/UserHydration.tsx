@@ -1,12 +1,12 @@
 'use server'
 
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
-import { ReactNode } from "react";
 import { getQueryClient, getUser, userQueryKey } from "../lib";
 import { cookies } from "next/headers";
 import { ClearSession } from "./ClearSession";
+import { AuthHeader, BurgerMenu, GuestHeader } from "@/widgets";
 
-export async function UserHydration({ children }: { children: ReactNode }) {
+export async function UserHydration() {
     const queryClient = getQueryClient()
     const cookie = (await cookies()).toString()
 
@@ -15,10 +15,23 @@ export async function UserHydration({ children }: { children: ReactNode }) {
         queryFn: () => getUser(cookie)
     })
     
+    const user = !queryClient.getQueryData(userQueryKey) && <ClearSession/>
+
     return (
         <HydrationBoundary state={dehydrate(queryClient)}>
-            {!queryClient.getQueryData(userQueryKey) && <ClearSession/>}
-            {children}
+            {user 
+                ? (
+                    <>
+                        <AuthHeader/>
+                        <BurgerMenu/>
+                    </>
+                )
+                : (
+                    <>
+                        <GuestHeader/>
+                        <ClearSession/>
+                    </>
+                )}
         </HydrationBoundary>
     )
 }

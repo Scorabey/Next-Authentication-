@@ -70,7 +70,7 @@ interface ICustomTooltip {
   side?: Side
 }
 
-export default function CustomTooltip({ children, content, side }: ICustomTooltip) {
+function CustomTooltip({ children, content, side }: ICustomTooltip) {
   return (
     <Tooltip>
       <TooltipTrigger render={children}/>

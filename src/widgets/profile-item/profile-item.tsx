@@ -1,13 +1,11 @@
 'use client'
 
 import { Avatar, CustomTooltip, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger, Item, ItemContent, ItemTitle, SunIcon, toast, useMail, XMark, Check, MoonIcon } from "@/shared"
-import { useUser } from "../lib/hooks/useUser"
-import { useRouter } from "next/navigation"
+import { useUser } from "../../shared/lib/hooks/useUser"
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 
 export const ProfileItem = ({ ref, ...props }: React.ComponentProps<typeof Item>) => {
-    const router = useRouter()
     const { data } = useUser()
     const { verification } = useMail()
     const [mounted, setMounted] = useState(false)
@@ -18,12 +16,7 @@ export const ProfileItem = ({ ref, ...props }: React.ComponentProps<typeof Item>
     }, [])
 
     if(!data) {
-        router.replace('/auth/sign-in')
-        toast.add({
-            type: "error",
-            description: "Please sign-in to your account"
-        })
-        return null;
+        return;
     }
 
     const { accountId, avatar, createdAt, description, email, emailVerified, id, role, updatedAt, username } = data

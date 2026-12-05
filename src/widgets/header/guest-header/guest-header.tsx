@@ -1,8 +1,10 @@
 import Link from "next/link"
-import { BurgerButton, cn, CustomTooltip, ListIcon, Logo, ThemeToggle } from "@/shared"
+import { cn, ListIcon, Logo } from "@/shared"
+import { CustomTooltip } from "@/shared/ui/tooltip"
+import { ThemeToggle } from "@/shared/ui/button"
+import { BurgerButton } from "@/shared/ui/button"
 import { cva } from "class-variance-authority"
-import { SignIn } from '@/features/auth'
-import { SignUp } from '@/features/auth'
+import { SignIn, SignUp } from '@/features/auth'
 import { NavPanel } from "@/shared/ui/nav-panel"
 
 const buttonRootStyle = "cursor-pointer";
@@ -19,7 +21,7 @@ const buttonVariants = cva(
     }
 )
 
-export const NoAuthHeader = () => {
+export const GuestHeader = () => {
     return (
         <header
             className="fixed top-0 left-0 right-0 border-b border-b-border shadow-md shadow-foreground/20 backdrop-blur-lg bg-background/20"

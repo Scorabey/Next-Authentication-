@@ -1,5 +1,9 @@
 import Link from "next/link"
-import { BurgerButton, CustomTooltip, InputGroup, InputGroupAddon, InputGroupInput, Item, ListIcon, Logo, Search, ThemeToggle, ProfileItem } from "@/shared"
+import { ListIcon, Logo, Search } from "@/shared"
+import { CustomTooltip } from "@/shared/ui/tooltip"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/shared/ui/input-group"
+import { ProfileItem } from '@/widgets/profile-item/profile-item'
+import { BurgerButton } from '@/shared/ui/button'
 
 export const AuthHeader = () => {
     return (
