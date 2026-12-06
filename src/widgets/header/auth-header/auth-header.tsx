@@ -2,7 +2,7 @@ import Link from "next/link"
 import { ListIcon, Logo, Search } from "@/shared"
 import { CustomTooltip } from "@/shared/ui/tooltip"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/shared/ui/input-group"
-import { ProfileDropdown } from '@/widgets/profile-item/profile-dropdown'
+import { ProfileDropdown } from '@/widgets/profile-dropdown/dropdown/profile-dropdown'
 import { BurgerButton } from '@/shared/ui/button'
 
 export const AuthHeader = () => {

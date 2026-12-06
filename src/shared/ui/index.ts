@@ -17,3 +17,4 @@ export * from './dropdown-menu';
 export * from './item';
 export * from './user-hydratation';
 export * from './profile-item';
+export * from './profile-avatar';

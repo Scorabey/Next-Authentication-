@@ -10,3 +10,4 @@ export * from "./x-badge";
 export * from "./search";
 export * from "./avatar";
 export * from "./check";
+export * from "./sign-out";
