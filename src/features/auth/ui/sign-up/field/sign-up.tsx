@@ -77,7 +77,7 @@ export const SignUpField = ({ form }: ISignUpField) => {
                     aria-invalid={errors.password ? "true" : "false"}
                     {...field}
                   />
-                  <InputGroupAddon>
+                  <InputGroupAddon align={"inline-end"}>
                     <EyeButton
                       variant={"ghost"}
                       toolTipContent={<p>See password</p>}
@@ -123,7 +123,7 @@ export const SignUpField = ({ form }: ISignUpField) => {
                     aria-invalid={errors.confirm ? "true" : "false"}
                     {...field}
                   />
-                  <InputGroupAddon>
+                  <InputGroupAddon align={"inline-end"}>
                     <EyeButton
                       variant={"ghost"}
                       toolTipContent={<p>See confirm</p>}

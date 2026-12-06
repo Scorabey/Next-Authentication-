@@ -2,7 +2,7 @@ import Link from "next/link"
 import { ListIcon, Logo, Search } from "@/shared"
 import { CustomTooltip } from "@/shared/ui/tooltip"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/shared/ui/input-group"
-import { ProfileItem } from '@/widgets/profile-item/profile-item'
+import { ProfileDropdown } from '@/widgets/profile-item/profile-dropdown'
 import { BurgerButton } from '@/shared/ui/button'
 
 export const AuthHeader = () => {
@@ -37,7 +37,7 @@ export const AuthHeader = () => {
                     className="hidden md:flex flex-row gap-2"
                 >
                     <CustomTooltip content={<p>Pofile info</p>}>
-                        <ProfileItem />
+                        <ProfileDropdown />
                     </CustomTooltip>
                 </div>
                 <BurgerButton

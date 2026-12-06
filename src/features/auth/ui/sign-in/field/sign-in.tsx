@@ -81,7 +81,7 @@ export const SignInField = ({ form, onCloseDialog }: ISignInField) => {
                     placeholder="Enter password..."
                     {...field}
                   />
-                  <InputGroupAddon>
+                  <InputGroupAddon align={"inline-end"}>
                     <EyeButton
                       variant={"ghost"}
                       toolTipContent={<p>See password</p>}

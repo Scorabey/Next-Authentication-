@@ -1,1 +1,1 @@
-export * from './profile-item'
+export * from './profile-dropdown'

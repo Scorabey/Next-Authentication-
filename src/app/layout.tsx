@@ -3,8 +3,12 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/shared/lib/utils";
 import Providers from "./provider";
-import { Toaster } from "@/shared";
+import { getUser, Spinner, Toaster, userQueryKey } from "@/shared";
 import NextTopLoader from "nextjs-toploader"
+import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
+import { UserHydratation } from "@/shared/ui/user-hydratation";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -32,7 +36,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="h-full">
         <Providers>
-          {children}
+          <Suspense fallback={<Spinner/>}>
+            <UserHydratation>
+              {children}
+            </UserHydratation>
+          </Suspense>
           <NextTopLoader 
             showSpinner={false}
             color="var(--destructive)"

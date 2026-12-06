@@ -97,7 +97,7 @@ export const ResetField = ({ form }: { form: UseFormReturn<ResetDto> }) => {
                     aria-invalid={errors.confirm ? "true" : "false"}
                     {...field}
                   />
-                  <InputGroupAddon>
+                  <InputGroupAddon align={"inline-end"}>
                     <EyeButton
                       toolTipContent={<p>See confirm</p>}
                       variant={"ghost"}

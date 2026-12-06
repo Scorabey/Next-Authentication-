@@ -1,11 +1,11 @@
 'use client'
 
-import { Avatar, CustomTooltip, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger, Item, ItemContent, ItemTitle, SunIcon, toast, useMail, XMark, Check, MoonIcon } from "@/shared"
+import { CustomTooltip, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger, Item, SunIcon, toast, useMail, XMark, Check, MoonIcon, ProfileItem } from "@/shared"
 import { useUser } from "../../shared/lib/hooks/useUser"
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 
-export const ProfileItem = ({ ref, ...props }: React.ComponentProps<typeof Item>) => {
+export const ProfileDropdown = ({ ref, ...props }: React.ComponentProps<typeof Item>) => {
     const { data } = useUser()
     const { verification } = useMail()
     const [mounted, setMounted] = useState(false)
@@ -19,7 +19,7 @@ export const ProfileItem = ({ ref, ...props }: React.ComponentProps<typeof Item>
         return;
     }
 
-    const { accountId, avatar, createdAt, description, email, emailVerified, id, role, updatedAt, username } = data
+    const { email, emailVerified } = data
     const { mutate } = verification
 
     const onClick = () => {
@@ -36,16 +36,9 @@ export const ProfileItem = ({ ref, ...props }: React.ComponentProps<typeof Item>
         <DropdownMenu>
             <DropdownMenuTrigger
                 nativeButton={false}
-                render={
-                    <Item ref={ref} variant={"outline"} className="w-56 py-2 cursor-pointer"{...props}>
-                        <Avatar/>
-                        <ItemContent className="flex flex-col gap-0.5">
-                            <ItemTitle className="text-sm select-none">{username}</ItemTitle>
-                        </ItemContent>
-                    </Item>
-                }
+                render={<ProfileItem data={data} ref={ref} {...props}/>}
             />
-            <DropdownMenuContent className="w-56" align="end">
+            <DropdownMenuContent className="w-56" align="center">
                 <DropdownMenuGroup>
                     <DropdownMenuLabel>My Account</DropdownMenuLabel>
                     <CustomTooltip content={<p>{emailVerified ? "Verified" : "Verify email"}</p>}>
